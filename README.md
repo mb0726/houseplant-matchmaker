@@ -2,7 +2,7 @@
 
 A small agentic chat that helps people pick a houseplant that fits their life.
 
-**[Live demo →](https://your-demo-url.vercel.app/)** _(replace with actual URL after deploying)_
+**[Live demo →](https://houseplant-matchmaker.vercel.app/)**
 
 ## What this is
 
@@ -48,8 +48,8 @@ Deliberate scope:
 ## Local development
 
 ```bash
-git clone [your-repo-url]
-cd portfolio-chat
+git clone https://github.com/mb0726/houseplant-matchmaker.git
+cd houseplant-matchmaker
 npm install
 cp .env.example .env.local
 # Add your ANTHROPIC_API_KEY to .env.local
