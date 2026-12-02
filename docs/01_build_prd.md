@@ -262,7 +262,7 @@ User: "Just give me one plant to start with" → Agent returns a single recommen
 ## File structure (target)
 
 ```
-/portfolio-chat
+/houseplant-matchmaker
   /app
     /api
       /chat

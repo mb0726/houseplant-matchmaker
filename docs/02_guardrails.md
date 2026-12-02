@@ -12,9 +12,7 @@ This is a portfolio piece using real LLM API calls against a public URL. That me
 - Bad actors draining the budget
 - Inability to show the demo to people because of its own limits
 
-These are the kinds of things that are trivial to add upfront and painful to retrofit. We add them now.
-
-Inspired by the guardrails framework Mona observed from a Google PM's agent-building workflow, adapted for this specific build.
+These are the kinds of things that are trivial to add upfront and painful to retrofit, so I added them from the start.
 
 ---
 
@@ -113,7 +111,7 @@ Daily and monthly caps tracked server-side. The simplest implementation: a count
 
 Revised from $5 → $15 daily on 2026-05-08: phase-1 family pressure-testing needs generous headroom so nobody hits a cap mid-conversation during a busy evening with concurrent users. Phase-2 recruiter traffic will be far lower volume; $15/day will rarely be approached. The Anthropic console cap is the true backstop, so the in-app caps are soft guardrails. Note: $15/day × 4 days ≈ monthly cap, so the daily cap is the *active* limit and the monthly cap is the *backstop* in practice.
 
-When approaching cap (e.g., 80%): log a warning so Mona can see it. When cap hit: the API endpoint returns a static "demo is taking a breather" message and skips the LLM call entirely. No new charges accrue.
+When approaching cap (e.g., 80%): log a warning I can see. When cap hit: the API endpoint returns a static "demo is taking a breather" message and skips the LLM call entirely. No new charges accrue.
 
 ### Layer 5: Anthropic-side spending limit
 
@@ -125,23 +123,23 @@ Set a hard spending limit in the Anthropic console as the final backstop. If eve
 
 ## The demo override (so you can show the demo without hitting your own limits)
 
-This is the specific concern Mona raised. The standard limits would block her from doing live demos to hiring managers if she hits her own daily IP cap during testing.
+This addresses a specific concern for live demos: the standard limits would block me from showing the demo to a hiring manager if I hit my own daily IP cap during testing.
 
 ### The mechanism
 
 A special URL parameter that, when present, exempts the request from per-IP rate limits (but **not** from total budget caps - those still apply).
 
 ```
-https://your-demo.vercel.app/?demo_key=SOMETHING_LONG_AND_RANDOM
+https://houseplant-matchmaker.vercel.app/?demo_key=SOMETHING_LONG_AND_RANDOM
 ```
 
 The `demo_key` is checked against an environment variable. If it matches, the request bypasses Layer 3 (per-IP) but is still subject to Layer 4 (total budget).
 
 ### How to use it
 
-- Mona has the demo key saved in a personal note
-- For live demos, she uses the URL with the demo key
-- For sharing publicly, she shares the clean URL without it
+- I keep the demo key saved in a personal note
+- For live demos, I use the URL with the demo key
+- For sharing publicly, I share the clean URL without it
 - The demo key is rotated if ever shared accidentally
 
 ### Why this is safe
@@ -166,7 +164,7 @@ All cap-hit copy is rendered as a **final assistant message** in the chat (same 
 |Session message cap (20)|Final assistant message + input disabled|"We've covered a lot of ground in this conversation! 🌱 To keep things snappy, I cap each session at 20 messages. Refresh to start a fresh chat — I won't remember the previous one, but I'll be ready to help you find the right plant from scratch."|
 |Per-IP rate limit (20/hr)|Final assistant message + input disabled|"Whoa, you're moving fast! 🌱 I cap each visitor at ~20 questions per hour to keep this demo affordable. Take a quick break and come back in a bit — I'll still be here."|
 |Daily budget cap ($15)|Final assistant message + input disabled|"Looks like the plant sidekick has been busy today! 🌿 This is a portfolio demo with a daily budget cap, and we've hit it. Come back tomorrow and I'll be ready to chat again."|
-|Monthly budget cap ($50)|Final assistant message + input disabled|"The plant matchmaking machine needs a rest 🪴 We've hit this month's demo budget. If you're a recruiter or hiring manager who'd like to see more, reach me at [linkedin.com/in/monabrahmbhatt](https://linkedin.com/in/monabrahmbhatt) — happy to share a walkthrough."|
+|Monthly budget cap ($50)|Final assistant message + input disabled|"The plant matchmaking machine needs a rest 🪴 We've hit this month's demo budget. If you're a recruiter or hiring manager who'd like to see more, reach me at [linkedin.com/in/mona-brahmbhatt](https://www.linkedin.com/in/mona-brahmbhatt) — happy to share a walkthrough."|
 |Anthropic API outage|API returns error|"Something's off on the AI side. Try refreshing in a minute."|
 
 None of these should look like crashes. All should feel intentional.
@@ -177,7 +175,7 @@ None of these should look like crashes. All should feel intentional.
 
 ### Daily check-in
 
-Mona should be able to see, at a glance:
+I should be able to see, at a glance:
 
 - How many messages were sent today
 - Estimated spend today and this month
@@ -200,7 +198,7 @@ This page reads from the same Vercel KV store as the budget tracker. No DB neede
 
 ### Anthropic dashboard
 
-The Anthropic console also shows real-time usage. Mona should bookmark this and check it the first few days the demo is live to catch any miscalibration.
+The Anthropic console also shows real-time usage. I bookmark this and check it the first few days the demo is live to catch any miscalibration.
 
 ### Anomaly heuristics
 
@@ -266,7 +264,7 @@ For a portfolio piece, this is sufficient. Production-grade prompt injection def
 
 ## What's deliberately not in scope
 
-The following protections would matter for a real product but are overkill for a portfolio piece. Listed here so future-Mona doesn't forget _why_ they're absent.
+The following protections would matter for a real product but are overkill for a portfolio piece. Listed here so I don't lose track of _why_ they're absent.
 
 - User authentication (no accounts, no PII concern)
 - GDPR/CCPA compliance (no user data stored beyond session)
