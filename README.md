@@ -1,49 +1,77 @@
 # Houseplant Matchmaker
 
-A small agentic chat that helps people pick a houseplant that fits their life.
+An agentic recommendation experience that helps people find houseplants that fit their space, lifestyle, and taste.
 
-**[Live demo →](https://houseplant-matchmaker.vercel.app/)**
+[**Try the live demo →**](https://houseplant-matchmaker.vercel.app/)
 
-## What this is
+<!-- TODO: add a screenshot of the split-screen chat + observability view here, e.g. ![Houseplant Matchmaker](docs/screenshot.png) -->
 
-A portfolio piece exploring agentic chat patterns. The interface is split: chat on the left, observability panel on the right. As the agent reasons through a recommendation, you can watch it plan, call its tools, and synthesize an answer.
+## Product overview
 
-It's intentionally narrow. The agent only knows about ~120 popular houseplants and has exactly four tools for working with them. Real LLM, real tool execution, real plant data - just kept tight on purpose.
+Houseplant Matchmaker explores how a conversational, tool-using agent can simplify a decision with several competing constraints. Instead of working through filters or a fixed questionnaire, you describe your situation in plain language, explore recommendations, and refine them through conversation.
 
-## Why I built it
+The interface pairs the chat with a live observability panel that makes the agent's tool calls, their results, token usage, and a running cost estimate visible as it works.
 
-I wanted a working artifact that demonstrates how I think about scoping, building, and shipping agentic experiences - not just talking about them. The constraints (small dataset, focused use case, visible reasoning) are part of the point.
+## Product hypothesis
+
+A context-aware agent can lower the effort of a multi-constraint decision while helping people understand the tradeoffs behind a recommendation. The project also explores how agent observability supports transparency, debugging, and trust.
+
+## Product and architecture decisions
+
+The scope is deliberately bounded: roughly 120 plants and four purpose-built tools.
+
+- **Focused agent design** - a bounded dataset and toolset, chosen to balance recommendation quality, complexity, latency, and cost.
+- **Grounded recommendations** - answers come from real plant data, not the model's general knowledge alone.
+- **Observability by design** - visible tool execution, results, token usage, and cost, so the agent's behavior can be inspected rather than taken on faith.
+- **Operational guardrails** - rate limits and API spend caps to keep a public AI demo affordable.
+- **Lean scope** - the core recommendation experience over accounts, persistence, and adjacent features.
 
 ## How it works
 
-The user describes their situation in plain language. The agent organizes its reasoning around six dimensions (light, water tolerance, pets, space, experience, priority) plus two qualitative ones (vibe and failure-mode forgiveness). It uses four tools to filter the dataset, compare options, and explain tradeoffs. Recommendations come back as cards with images, key attributes, and short reasoning.
+The agent reasons across six dimensions - light, water tolerance, pets, space, experience, and priority - plus two qualitative ones: aesthetic preference and tolerance for care mistakes.
 
-The observability panel shows what the agent is doing in real time: which tools it calls, what comes back, how long it took, how many tokens were used. The point is to make agentic behavior legible rather than opaque.
+It uses four tools to filter the dataset, compare options, and explain tradeoffs, and returns recommendations as cards with images, key attributes, and short reasoning.
 
-## Stack
+The observability panel surfaces each tool call, its result, and running token usage with an estimated session cost, in real time.
 
-- Next.js (App Router) + TypeScript
-- Tailwind CSS
-- Anthropic API (Claude Sonnet)
-- Static JSON dataset (no database)
-- Hosted on Vercel
+## What the demo lets you probe
 
-## Try it
+The live demo is a way to see how the agent handles real decision-making - not a set of published results:
 
-The live demo is linked above. A few things to try if you want to see the agent work hardest:
+- **Constraint handling** - can it reconcile several competing requirements at once?
+- **Context retention** - does it adapt when you change your mind mid-conversation?
+- **Grounding** - are recommendations relevant and tied to the dataset?
+- **Tool use** - does it select and call the right tools?
+- **Cost** - what does a given interaction cost in tokens?
 
-- A compound query: "I have a north-facing window, two cats, I travel a lot, and I want something that looks impressive"
-- A constraint change: ask for low-light plants, then "what if I had more light"
-- A comparison: pick two plants from a recommendation and ask the agent to compare them
+### Try these
 
-## Limitations
+| Scenario | Example |
+|---|---|
+| Compound constraints | "I have a north-facing window, two cats, I travel a lot, and I want something that looks impressive." |
+| Context adaptation | Ask for low-light plants, then "what if I had more light?" |
+| Comparison | Pick two recommended plants and ask the agent to compare them. |
 
-Deliberate scope:
+## Technical stack
 
-- ~120 plants only - this isn't a comprehensive plant database
-- No accounts or persistence - every session is fresh
-- No image analysis or care scheduling - just choosing a plant
-- Rate limits exist to keep costs sane - if the demo seems slow or unavailable, that's likely why
+- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS
+- **AI:** Anthropic API (Claude Sonnet)
+- **Data:** Static JSON dataset
+- **Infrastructure:** Vercel
+
+Built with an AI-assisted development workflow using Claude Code.
+
+## Behind the build
+
+- [Product requirements and architecture](https://github.com/mb0726/houseplant-matchmaker/blob/main/docs/01_build_prd.md)
+- [Guardrails and product tradeoffs](https://github.com/mb0726/houseplant-matchmaker/blob/main/docs/02_guardrails.md)
+
+## Scope and limitations
+
+- ~120 plants; not a comprehensive botanical database.
+- Session-based, with no accounts or persistence.
+- No image analysis, plant diagnosis, or care scheduling.
+- Usage and spending limits apply to the public demo.
 
 ## Local development
 
