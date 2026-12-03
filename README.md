@@ -18,7 +18,7 @@ A context-aware agent can lower the effort of a multi-constraint decision while 
 
 ## Product and architecture decisions
 
-The scope is deliberately bounded: roughly 120 plants and four purpose-built tools.
+The scope is deliberately bounded: roughly 100 plants and four purpose-built tools.
 
 - **Focused agent design** - a bounded dataset and toolset, chosen to balance recommendation quality, complexity, latency, and cost.
 - **Grounded recommendations** - answers come from real plant data, not the model's general knowledge alone.
@@ -34,17 +34,15 @@ It uses four tools to filter the dataset, compare options, and explain tradeoffs
 
 The observability panel surfaces each tool call, its result, and running token usage with an estimated session cost, in real time.
 
-## What the demo lets you probe
+## Testing and evaluation
 
-The live demo is a way to see how the agent handles real decision-making - not a set of published results:
+I use automated tests to verify deterministic tool behavior and manual evaluation to assess the quality of probabilistic agent behavior.
 
-- **Constraint handling** - can it reconcile several competing requirements at once?
-- **Context retention** - does it adapt when you change your mind mid-conversation?
-- **Grounding** - are recommendations relevant and tied to the dataset?
-- **Tool use** - does it select and call the right tools?
-- **Cost** - what does a given interaction cost in tokens?
+- **Tool unit tests** - all four tools have [automated tests](https://github.com/mb0726/houseplant-matchmaker/blob/main/lib/tools.test.ts) that verify functional correctness, not just successful execution. For example, a low-light, pet-safe query must return only plants that satisfy both constraints.
+- **Data grounding** - a scripted pipeline cross-checks each plant against the ASPCA (American Society for the Prevention of Cruelty to Animals) toxic-plant list, grounding pet-safety classifications in an authoritative source rather than model-generated assumptions.
+- **End-to-end agent evaluation** - I validate agent behavior against a defined set of interaction scenarios, including compound constraints, mid-conversation changes, and comparative recommendations.
 
-### Try these
+### Try these in the live demo
 
 | Scenario | Example |
 |---|---|
@@ -68,7 +66,7 @@ Built with an AI-assisted development workflow using Claude Code.
 
 ## Scope and limitations
 
-- ~120 plants; not a comprehensive botanical database.
+- ~100 plants; not a comprehensive botanical database.
 - Session-based, with no accounts or persistence.
 - No image analysis, plant diagnosis, or care scheduling.
 - Usage and spending limits apply to the public demo.
