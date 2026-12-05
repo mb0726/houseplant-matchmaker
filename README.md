@@ -30,7 +30,7 @@ The scope is deliberately bounded: roughly 100 plants and four purpose-built too
 
 The agent reasons across six dimensions - light, water tolerance, pets, space, experience, and priority - plus two qualitative ones: aesthetic preference and tolerance for care mistakes.
 
-It uses four tools to filter the dataset, compare options, and explain tradeoffs, and returns recommendations as cards with images, key attributes, and short reasoning.
+It uses four tools to filter the dataset, compare options, and explain tradeoffs. Recommendations come back as cards with images, key attributes, and short reasoning.
 
 The observability panel surfaces each tool call, its result, and running token usage with an estimated session cost, in real time.
 
