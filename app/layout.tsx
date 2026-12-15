@@ -4,7 +4,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Houseplant Matchmaker',
-  description: 'A houseplant recommendation chat with visible agent reasoning.',
+  description: 'A houseplant recommendation chat with a visible tool-call panel.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

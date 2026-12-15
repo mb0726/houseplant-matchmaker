@@ -39,12 +39,12 @@ export function ObservabilityPanel({ trace, usage }: Props) {
   return (
     <aside className="flex flex-col h-full bg-stone-100 border-l border-stone-200">
       <header className="px-4 py-3 border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500 font-mono">
-        Tool calls and reasoning
+        Tool calls and results
       </header>
       <div className="flex-1 overflow-y-auto p-4 font-mono text-xs leading-relaxed text-stone-700">
         {trace.length === 0 ? (
           <p className="text-stone-400">
-            Tool calls and reasoning will appear here as you chat.
+            Tool calls and results will appear here as you chat. Running token usage and cost appear below.
           </p>
         ) : (
           <ul className="space-y-3">
